@@ -1,0 +1,10 @@
+experiment,horizon,period,model,n,mae_cm,rmse_cm,delta_mae_cm,ci_low,ci_high
+monthly_DE,1,all,gen_DE,22,58.6303,67.7285,3.6264,,
+monthly_DE,1,all,persistence,22,99.4374,114.2788,44.4334,,
+monthly_DE,1,all,water,22,55.0039,68.0256,0.0000,,
+monthly_DE,1,2024,gen_DE,11,65.4792,72.0358,12.5624,,
+monthly_DE,1,2024,persistence,11,119.8135,135.1483,66.8967,,
+monthly_DE,1,2024,water,11,52.9168,65.6134,0.0000,,
+monthly_DE,1,2025,gen_DE,11,51.7814,63.1280,-5.3096,,
+monthly_DE,1,2025,persistence,11,79.0612,88.6239,21.9702,,
+monthly_DE,1,2025,water,11,57.0911,70.3550,0.0000,,

@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{fontspec,amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{TeX Gyre Termes}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\hypersetup{pdftitle={Energia și nivelul Dunării},pdflang={ro}}
+\begin{document}
+\section*{Energia și nivelul Dunării}
+
+Poate informația din piața electricității să îmbunătățească prognoza nivelului Dunării, după ce cunoaștem deja cota locală și debitul din amonte? La Novo Selo, la aproximativ 30 km în aval de Porțile de Fier II, am evaluat 729 de prognoze la o zi, în 2024 și 2025. Folosirea ultimei cote dă o eroare absolută medie de 15,34 cm. Modelul hidrologic o reduce la 12,20 cm. Adăugarea prețului românesc o aduce la 12,22 cm, iar prețurile din patru piețe vest-europene la 12,19 cm.
+
+La scară lunară, producția hidro românească și cota sunt puternic corelate în aceeași perioadă. Beneficiul predictiv al producției deja publicate depinde însă de istoricul hidrologic inclus în model și își schimbă semnul între perioadele evaluate.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Informația folosită & La 1 zi & La 3 zile & La 7 zile \\
+\midrule
+Ultima cotă & 15,34 & 29,65 & 53,77 \\
+Hidrologie și calendar & 12,20 & 20,77 & 45,46 \\
+Cu prețul din România & 12,22 & 20,92 & 45,68 \\
+Cu prețul regional & 12,18 & 20,91 & 45,78 \\
+Cu prețul vest-european & 12,19 & 20,99 & 46,02 \\
+Cu prețurile din România și din vest & 12,13 & 20,47 & 45,01 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Valorile sunt erori absolute medii în centimetri, pe aceleași zile la fiecare orizont. Coșul regional este media simplă Austria, Ungaria, Germania--Luxemburg. Coșul vestic este media Germania--Luxemburg, Franța, Spania și Țările de Jos. Aceste medii reprezintă zone de ofertare alese explicit. Europa are prețuri zonale care pot diverge chiar în aceeași oră.
+
+\begin{center}
+\includegraphics[width=0.98\linewidth]{../results/price_effects.pdf}
+\end{center}
+
+În modelul care folosește ambele prețuri, câștigul la o zi este de 0,07 cm. Intervalul bootstrap de 95\% pentru modificarea erorii merge de la $-0,18$ la $+0,04$ cm. La trei și șapte zile, prețul vestic luat singur a mărit eroarea. Niciunul dintre aceste rezultate nu măsoară efectul unei manevre de baraj asupra nivelului în următoarea oră.
+
+\newpage
+\section*{1. România și Serbia. Ce poate măsura energia?}
+
+Atunci când o hidrocentrală produce mai mult, explicația poate fi un aflux mai mare, o cădere mai mare între amonte și aval sau decizia de a turbina acum apă deja acumulată. Relația fizică este
+\[
+P \simeq \rho g\,\eta\, Q_{\mathrm{turb}}\,\Delta H,
+\qquad Q_{\mathrm{aval}}=Q_{\mathrm{turb}}+Q_{\mathrm{deversat}}+Q_{\mathrm{alte\ evacuări}} .
+\]
+Apa deversată poate ridica nivelul în aval fără să producă energie. În plus, fluviul primește apă de pe ambele maluri ale amenajării. O valoare mare în coloana națională „Ape” nu spune prin ce centrală a trecut apa. Transelectrica afișează puteri instantanee în MW. Pentru energia unei zile, puterea trebuie integrată în timp. \href{https://www.transelectrica.ro/widget/web/tel/sen-grafic/-/SENGrafic_WAR_SENGraficportlet}{Graficul Transelectrica și exportul XML.}
+
+\subsection*{Ipoteza locală}
+La același debit de intrare și în condiții similare de acumulare, o creștere a debitului total evacuat la Porțile de Fier II ar trebui să fie urmată de o creștere a cotei la Prahovo, apoi la Novo Selo. Producția pe ambele maluri poate servi drept aproximare când căderea este stabilă și deversarea redusă. Barajul II se află între Porțile de Fier I și cele două stații. Pentru debite sub 2\,350 sau peste 11\,500 m$^3$/s, operatorul descrie o regulă care egalizează debitul orar evacuat în aval cu afluxul în lacul Porțile de Fier I. \href{https://agerpres.ro/comunicate/2025/04/10/comunicat-de-presa---hidroelectrica--1439582}{Precizarea Hidroelectrica.}
+
+Prahovo, la aproximativ 2--3 km în aval, are citiri la jumătate de oră. NEWADA documentează oscilații intrazilnice asociate centralelor tocmai la Novo Selo și Lom. Datele ENTSO-E pe grupuri de cel puțin 100 MW se publică la cinci zile după operare. Grupurile de la Porțile de Fier I trec de prag pe ambele maluri. Cele individuale de la II au capacități mai mici. Pentru o prognoză la câteva ore, valoarea publicată ulterior servește la verificarea mecanismului. \href{https://www.hidmet.gov.rs/eng/osmotreni/nrt_tabela_grafik.php?hm_id=42095}{RHMZ, Prahovo}. \href{https://www.afdj.ro/sites/default/files/newada/nwd02en.pdf\#page=48}{Raportul NEWADA}. \href{https://transparencyplatform.zendesk.com/hc/en-us/articles/16648326220564-Actual-Generation-per-Generation-Unit-16-1-A}{Calendarul ENTSO-E.}
+
+\subsection*{Producția măsurată}
+Între 2020 și 2021, producția părții românești de la Porțile de Fier I a urcat de la 4,78 la 5,33 TWh. La Porțile de Fier II a coborât ușor, de la 1,336 la 1,328 TWh. Este un exemplu în care nici măcar direcția schimbării anuale nu coincide la cele două centrale. Cele trei valori anuale pe centrală din prospect au o rezoluție prea grosieră pentru un test al decalajului de câteva ore. \href{https://cdn.hidroelectrica.ro/cdn/ipo/prospect/Eng_Prospectus.pdf\#page=143}{Prospectul Hidroelectrica, p. 142.}
+
+Pe 4 martie 2023, partea sârbească de la Porțile de Fier II a stabilit un record zilnic de 6\,220 MWh. La Novo Selo, media cotei a fost 484 cm pe 3 martie, 460 cm în ziua recordului și 480 cm pe 5 martie. EPS a atribuit recordul aportului mare de apă, disponibilității turbinelor și programării producției. Acest caz selectat retrospectiv ilustrează de ce un record de energie pe un mal nu determină nici măcar semnul variației zilnice de nivel în aval. \href{https://www.eps.rs/lat/vesti/Stranice/djerdap2.aspx}{Comunicatul EPS din 7 martie 2023.}
+
+\newpage
+\section*{2. România. Ajută producția hidro deja publicată?}
+
+La sfârșitul lunii \(t\), încercăm să prognozăm cota medie de la Novo Selo în luna \(t+1\). Am reconstruit producția națională din 84 de comunicate și relatări ale statisticii lunare INS, ianuarie 2019--decembrie 2025. În ianuarie folosim totalul raportat. Pentru celelalte luni scădem două valori cumulative consecutive și împărțim energia lunară la numărul de zile din lună. Fiecărei diferențe îi asociem cea mai târzie dintre datele documentelor necesare. Unele cumulative sunt provizorii sau rotunjite. \href{https://ptir.ro/wp-content/uploads/2025/09/energie07r25.pdf}{Exemplu de comunicat INS, iulie 2025.}
+
+În aceeași lună, corelația producției hidro în GWh/zi cu cota medie la Novo Selo a fost de 0,757 pe 84 de luni. Pentru variațiile față de aceeași lună a anului anterior, a fost de 0,780 pe 72 de perechi. Producția cu o lună înainte a avut o corelație de 0,413 cu nivelul ulterior, iar la două luni de 0,106. Aceste calcule retrospective ignoră ora la care datele au devenit cunoscute.
+
+Pentru prognoză folosim doar producția lunii \(t-2\), verificând că ambele cumulative erau documentate până la sfârșitul lui \(t\). În 82 din cele 84 de luni condiția este îndeplinită. Pentru \(t-1\) nu există nicio observație cu ambele valori documentate la timp. În test, toate cele 22 de prognoze dispun de seria \(t-2\).
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Model, eroare medie absolută (cm) & 2024 & 2025 & Împreună \\
+\midrule
+Hidrologie și calendar & 53,08 & 56,17 & 54,63 \\
+Cu producția hidro românească & 50,66 & 47,93 & 49,29 \\
+Hidrologie cu istoricul cotei și debitului la \(t-2\) & 53,51 & 41,76 & 47,63 \\
+Cu același istoric și producția hidro & 86,59 & 51,54 & 69,07 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Peste reperul inițial, producția a redus eroarea în 14 din 22 de luni, cu 5,34 cm în medie. Dar dacă ambele modele cunosc și cota și debitul mediu din luna producției, adăugarea energiei crește eroarea de la 47,63 la 69,07 cm. Numai șase luni se îmbunătățesc. Într-o verificare separată pe 2022--2023, sensul se inversează (77,02 la 69,85 cm, 22 de prognoze). Beneficiul energiei este instabil. Aportul comun de apă în bazin poate explica asocierea cu nivelul.
+
+Ca verificare independentă, în rapoartele Hidroelectrica am găsit și producția hidro a sistemului național pentru 2019--2022. În cele 48 de luni comune, corelația acestei serii în GWh/zi cu seria INS este 0,974. Corelațiile cu cota la Novo Selo sunt 0,816, respectiv 0,758. Păstrăm sursele distincte. Totalul național nu dezvăluie ce centrală a turbinat apa. \href{https://www.fondulproprietatea.ro/files/live/sites/fondul/files/ro/company-portfolio/hidroelectrica/Rap\%20admin\%202019.pdf\#page=25}{Raportul administratorilor din 2019, mixul de producție.}
+
+\newpage
+\section*{3. Producția națională pe restul cursului}
+
+Energia electrică a unei țări include și centrale din alte bazine hidrografice. Două centrale succesive pot folosi aceeași apă. Adunarea producțiilor lor în MWh nu măsoară volumul de apă care va ajunge în România. Pentru comparația lunară împărțim fiecare total la numărul de zile din lună. Comparăm atât nivelurile seriilor, cât și variațiile față de aceeași lună a anului precedent, pentru a reduce influența sezonului.
+
+\subsection*{Germania și Austria}
+Seria germană are 84 de luni consecutive. În aceeași lună, corelația producției hidro naționale cu nivelul la Pfelling este 0,38, iar cu nivelul la Novo Selo este 0,24. Dacă ambele variabile sunt măsurate ca schimbări față de aceeași lună a anului trecut, corelațiile sunt 0,77 și, respectiv, 0,60. Rezultatul descrie o componentă hidrologică comună. Producția lunii aflate în curs nu era însă cunoscută la începutul ei.
+
+La sfârșitul lunii \(t\), am estimat media cotei din luna \(t+1\), presupunând disponibilă producția germană pentru \(t-2\). Modelul de apă folosește media și ultima cotă din luna curentă, schimbarea față de luna precedentă, debitul mediu în amonte și ciclul anual. În cele 22 de luni evaluate, eroarea acestuia este 55,0 cm. Cu producția germană ajunge la 58,6 cm. Testul acoperă februarie--decembrie în 2024 și în 2025, prin regula de a păstra atât originea, cât și rezultatul în același an de evaluare. Nu avem o arhivă completă a edițiilor lunare cunoscute efectiv la fiecare dată.
+
+În Austria, graficul E-Control permite separarea centralelor pe firul apei de cele cu acumulare. Pentru cele 20 de luni consecutive ianuarie 2022--august 2023, raportul dintre energia lunară și numărul de zile are o corelație de 0,37 cu media aceleiași luni la Novo Selo. Valorile austriece sunt citite din grafic la aproximativ 0,05 TWh. Seria include întreaga zonă de reglaj. Nu izolează centralele austriece de pe Dunăre.
+
+\subsection*{Acoperirea celorlalte țări}
+Arhiva Ember inclusă conține 214 perechi țară--lună pentru toate cele zece țări riverane. Pe lângă Germania, Ucraina are 24 de luni, Bulgaria și Croația câte 14. Austria, Slovacia, Ungaria, Serbia, România și Republica Moldova au câte 13 luni în această extragere. Ferestrele calendaristice diferă, iar câte un singur ciclu anual lasă sezonalitatea aproape imposibil de separat. De aceea păstrăm coeficienții descriptivi alături de numărul de observații și nu estimăm din aceste fragmente decalaje pe centrală. \href{https://worldpowermonitor.com/data/ember-monthly/}{Datele Ember, publicate de World Power Monitor}. \href{https://www.e-control.at/}{E-Control, monitorizarea alimentării cu electricitate.}
+
+\newpage
+\section*{4. De la Germania la Dunărea de Jos}
+
+Apa disponibilă poate explica producția electrică în mod direct. La Gabčíkovo, în Slovacia, am comparat producția anuală a centralei cu debitul mediu în amonte la Bratislava. În 2022, la 1\,557 m$^3$/s, centrala a produs 1,66 TWh. În 2024, la 2\,319 m$^3$/s, a produs 2,43 TWh. Corelația contemporană în cei nouă ani 2016--2024 este de aproximativ 0,99. Acest exemplu susține legătura dintre disponibilitatea apei și producție. Pentru a prognoza nivelul în aval ar conta însă ce parte din producție aduce informație care lipsea din măsurătoarea debitului. \href{https://www.vvb.sk/wp-content/uploads/2025/07/VV-Vyrocna-sprava-2024-na-web.pdf\#page=28}{Raportul operatorului slovac.}
+
+\subsection*{Cu cât timp înainte se vede schimbarea apei?}
+Comparăm variații de la o zi la alta. Pentru fiecare pereche alegem decalajul care maximizează corelația pe 2019--2022 și păstrăm acea alegere pentru verificarea pe 2023--2025. Sunt 1\,096 de zile de verificare la Pfelling, Prahovo și Novo Selo și 1\,007 la perechea care folosește Brza Palanka.
+
+\begin{center}
+\includegraphics[width=0.98\linewidth]{../results/river_lags.pdf}
+\end{center}
+
+Între Prahovo și Novo Selo, la 27,4 km distanță, variațiile de cotă se potrivesc cel mai bine în aceeași zi ($r=0,76$ în verificare). De la Brza Palanka, în acumulare, până la Prahovo, decalajul ales este de o zi ($r=0,38$). De la Pfelling, în Germania, până la Novo Selo sunt aproape 1\,472 km. Cele opt zile alese pe primul interval dau doar $r=0,14$ în al doilea. Dacă am alege din nou pe perioada de verificare, maximul ar fi la șase zile. Aceste decalaje sunt statistice. Mediile zilnice, afluenții și operarea mai multor acumulări împiedică identificarea unui timp unic de propagare.
+
+\newpage
+\section*{5. Ce înseamnă corelația cu prețul}
+
+În 2019--2025, corelația dintre prețul românesc și cota de la Novo Selo în aceeași zi este $-0,31$. Între variațiile lor zilnice este $-0,014$. Pentru coșul vestic, valorile corespunzătoare sunt $-0,22$ și $-0,024$. Perioadele cu puțină apă pot reduce simultan oferta hidro și nivelul fluviului. Cererea, precipitațiile, eolianul, combustibilii și capacitatea de interconectare influențează suplimentar prețurile. O corelație negativă în niveluri poate deci coexista cu o putere predictivă zilnică aproape nulă.
+
+\subsection*{Cum a fost construită prognoza}
+Ținta este diferența dintre cota medie din ziua viitoare și ultima medie zilnică observată. Reperul folosește cota de la Novo Selo, variațiile ei pe una și trei zile, debitul din amonte de la Smederevo și variația acestuia, ziua săptămânii și ciclul anual. Toate modelele folosesc regresie liniară cu penalizare ridge fixă. Standardizarea și estimarea coeficienților folosesc exclusiv antrenarea. Modelul pentru un an este ajustat pe anii anteriori, cu rezultate integral cunoscute înainte de 1 ianuarie. Ferestrele evaluate rămân în interiorul anului de test.
+
+Prețul folosit este media zilei de livrare următoare și diferența față de prețul zilei curente. Ambele erau programate pentru publicare în urma licitațiilor anterioare livrării. La orizont de șapte zile folosim tot prima zi pentru care licitația a avut deja loc. Folosim numai medii complete, inclusiv în zilele de 23 sau 25 de ore. Cele două coșuri acordă ponderi egale zonelor și au în comun zona Germania--Luxemburg. Prețurile de arhivă și mediile hidrometrice pot include revizuiri. În lipsa unei arhive cu ora primei publicări pentru fiecare cotă și debit, rezultatul rămâne o simulare retrospectivă.
+
+Intervalele de pe prima pagină folosesc 2\,000 de reeșantionări ale diferențelor pereche de eroare, în blocuri de 14 zile consecutive. Sunt intervale individuale, fără ajustare pentru toate comparațiile între modele și orizonturi. Testul principal este prognoza la o zi. \href{https://www.opcom.ro/uploads/doc/rapoarte/Anual/RS_2024_EN.pdf}{OPCOM, piața pentru ziua următoare}. \href{https://kwhprice.eu/en/romania/2024-07}{Arhiva zilnică și unitățile prețurilor.}
+
+\subsection*{Experimentul orar}
+La Porțile de Fier II, testul decisiv ar sincroniza debitul turbinat pe ambele maluri, deversările, căderea, debitul afluent și cotele la Prahovo și Novo Selo. S-ar compara ore cu același aport de apă, cu și fără deversare, pe întârzieri între 0 și 48 de ore. Un caz în care puterea crește fără o creștere a evacuării totale ar separa clar efectul energetic de cel hidraulic. Pentru extinderea pe curs, perechi potrivite sunt Jochenstein--Engelhartszell, Freudenau--Wildungsmauer și Gabčíkovo--Medveďov. Tabelul din \texttt{SECTOARE.md} acoperă toate cele zece țări riverane și indică locul afluenților, al stațiilor și al centralelor.
+
+\end{document}

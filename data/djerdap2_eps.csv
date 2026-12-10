@@ -1,0 +1,4 @@
+period_start,period_end,country,source_release,generation_mwh,mean_inflow_m3_s,source_url
+2023-01-01,2023-01-31,RS,2023-03-07,161242,6860,https://www.eps.rs/lat/vesti/Stranice/djerdap2.aspx
+2023-02-01,2023-02-28,RS,2023-03-07,142926,6268,https://www.eps.rs/lat/vesti/Stranice/djerdap2.aspx
+2023-03-04,2023-03-04,RS,2023-03-07,6220,,https://www.eps.rs/lat/vesti/Stranice/djerdap2.aspx

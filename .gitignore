@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+*.aux
+*.log
+*.out
+data/local/
+data/price_daily.csv
+data/energy_ro_daily_mw.csv
+data/water_serbia.csv
+data/water_hourly_sample.csv
+data/water_serbia_sources_local.*
